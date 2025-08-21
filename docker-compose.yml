@@ -1,0 +1,16 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vision-web
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_PY_SERVER_URL=http://127.0.0.1:8001
+      - PY_BASE_URL=http://127.0.0.1:8001
+      - PORT=3000
+      - ENABLE_NGROK=true
+      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
+    ports:
+      - "3000:3000"
+      - "8001:8001"

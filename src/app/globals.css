@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: #020617;
+  --color-foreground: #f1f5f9;
+
+  --color-card: #0f172a;
+  --color-card-foreground: #f1f5f9;
+
+  --color-popover: #0f172a;
+  --color-popover-foreground: #f1f5f9;
+
+  --color-primary: #2563eb;
+  --color-primary-foreground: #f1f5f9;
+
+  --color-secondary: #1e293b;
+  --color-secondary-foreground: #f1f5f9;
+
+  --color-muted: #1e293b;
+  --color-muted-foreground: #94a3b8;
+
+  --color-accent: #1e293b;
+  --color-accent-foreground: #f1f5f9;
+
+  --color-destructive: #f87171;
+  --color-destructive-foreground: #f1f5f9;
+
+  --color-border: #334155;
+  --color-input: #334155;
+  --color-ring: #2563eb;
+
+  --color-chart-1: #2563eb;
+  --color-chart-2: #34d399;
+  --color-chart-3: #f87171;
+  --color-chart-4: #a78bfa;
+  --color-chart-5: #fb923c;
+
+  --color-sidebar: #0f172a;
+  --color-sidebar-foreground: #94a3b8;
+  --color-sidebar-primary: #2563eb;
+  --color-sidebar-primary-foreground: #f1f5f9;
+  --color-sidebar-accent: #1e293b;
+  --color-sidebar-accent-foreground: #f1f5f9;
+  --color-sidebar-border: #334155;
+  --color-sidebar-ring: #2563eb;
+
+  --color-slate-950: #020617;
+  --color-slate-900: #0f172a;
+  --color-slate-800: #1e293b;
+  --color-slate-100: #f1f5f9;
+  --color-slate-400: #94a3b8;
+  --color-emerald-400: #34d399;
+  --color-red-400: #f87171;
+  --color-blue-600: #2563eb;
+
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+
+  --radius-lg: 0.5rem;
+  --radius-md: calc(0.5rem - 2px);
+  --radius-sm: calc(0.5rem - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #334155;
+  }
+}
+
+@layer utilities {
+  body {
+    font-family: var(--font-body);
+  }
+}
+
+@layer base {
+  :root {
+    --background: #020617;
+    --foreground: #f1f5f9;
+    --card: #0f172a;
+    --card-foreground: #f1f5f9;
+    --popover: #0f172a;
+    --popover-foreground: #f1f5f9;
+    --primary: #2563eb;
+    --primary-foreground: #f1f5f9;
+    --secondary: #1e293b;
+    --secondary-foreground: #f1f5f9;
+    --muted: #1e293b;
+    --muted-foreground: #94a3b8;
+    --accent: #1e293b;
+    --accent-foreground: #f1f5f9;
+    --destructive: #f87171;
+    --destructive-foreground: #f1f5f9;
+    --border: #334155;
+    --input: #334155;
+    --ring: #2563eb;
+    --chart-1: #2563eb;
+    --chart-2: #34d399;
+    --chart-3: #f87171;
+    --chart-4: #a78bfa;
+    --chart-5: #fb923c;
+    --radius: 0.5rem;
+    --sidebar-background: #0f172a;
+    --sidebar-foreground: #94a3b8;
+    --sidebar-primary: #2563eb;
+    --sidebar-primary-foreground: #f1f5f9;
+    --sidebar-accent: #1e293b;
+    --sidebar-accent-foreground: #f1f5f9;
+    --sidebar-border: #334155;
+    --sidebar-ring: #2563eb;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    background-color: var(--color-slate-950);
+    color: var(--color-slate-100);
+  }
+
+  body {
+    background-color: var(--color-slate-950);
+    color: var(--color-slate-100);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  code, pre {
+    font-family: var(--font-mono);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .container {
+    margin-inline: auto;
+    padding-inline: 2rem;
+  }
+}
